@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#315ee7" />
+    <script>
+      try {
+        const settings = JSON.parse(localStorage.getItem('project-z.study.v2'))
+        document.documentElement.dataset.theme = settings?.theme || 'system'
+        document.documentElement.toggleAttribute('data-amoled', settings?.amoled === true)
+      } catch { document.documentElement.dataset.theme = 'system' }
+    </script>
+    <link rel="icon" href="/mark.svg" />
+    <title>Project Z · Study workspace</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

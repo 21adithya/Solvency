@@ -1,0 +1,445 @@
+{
+  "checked": "2026-12-14T18:48:01.332Z",
+  "results": {
+    "r2": {
+      "status": 200
+    },
+    "r1": {
+      "status": 403
+    },
+    "r4": {
+      "status": 403
+    },
+    "r3": {
+      "status": 200,
+      "title": "LeetCode Exercise in Java Tutorial - Two Sum FAST Solution"
+    },
+    "r5": {
+      "status": 200
+    },
+    "r6": {
+      "status": 200,
+      "title": "Binary Search Algorithm - Theory + Code"
+    },
+    "r9": {
+      "status": 200,
+      "title": "Java Coding Interview Question 2026 | Longest Substring Without Repeating Characters | PwC"
+    },
+    "r12": {
+      "status": 200,
+      "title": "Introduction to Monotonic Stacks | Daily Temperatures LeetCode in Java | Geekific"
+    },
+    "r10": {
+      "status": 403
+    },
+    "r13": {
+      "status": 403
+    },
+    "r8": {
+      "status": 200
+    },
+    "r14": {
+      "browserStatus": 200,
+      "status": 403
+    },
+    "r15": {
+      "status": 200,
+      "title": "Learn MySQL joins in 5 minutes!"
+    },
+    "r16": {
+      "status": 403
+    },
+    "r17": {
+      "browserStatus": 200,
+      "status": 403
+    },
+    "r18": {
+      "status": 200,
+      "title": "MySQL: GROUP BY"
+    },
+    "r20": {
+      "status": 200,
+      "title": "Learn JavaScript Event Listeners In 18 Minutes"
+    },
+    "r19": {
+      "status": 200
+    },
+    "r22": {
+      "status": 200,
+      "title": "Learn useState In 15 Minutes - React Hooks Explained"
+    },
+    "r24": {
+      "status": 200,
+      "title": "Learn Express JS In 35 Minutes"
+    },
+    "r7": {
+      "status": 403
+    },
+    "r26": {
+      "status": 200,
+      "title": "MongoDB Crash Course"
+    },
+    "r21": {
+      "status": 200
+    },
+    "r11": {
+      "status": 200
+    },
+    "r28": {
+      "status": 200,
+      "title": "Big O Notation Explained Visually (Time Complexity for Beginners)"
+    },
+    "r23": {
+      "status": 200
+    },
+    "r31": {
+      "status": 200,
+      "title": "Subarray Sum Equals K - Prefix Sums - Leetcode 560 - Python"
+    },
+    "r27": {
+      "status": 200
+    },
+    "r30": {
+      "status": 200
+    },
+    "r34": {
+      "status": 200,
+      "title": "Reverse Linked List in Java (LeetCode 206) | Linked List Interview Question | DSA in Java #34"
+    },
+    "r29": {
+      "status": 403
+    },
+    "r36": {
+      "status": 200
+    },
+    "r32": {
+      "status": 403
+    },
+    "r35": {
+      "status": 403
+    },
+    "r37": {
+      "status": 200,
+      "title": "Backtracking Masterclass | All Variants Explained | Subsets, Permutations, N-Queens, Sudoku"
+    },
+    "r40": {
+      "status": 200,
+      "title": "Complete Binary Tree in Java | DFS & BFS Traversals + 6 LeetCode Must Do Problems Solved"
+    },
+    "r25": {
+      "status": 200
+    },
+    "r38": {
+      "status": 403
+    },
+    "r43": {
+      "status": 200,
+      "title": "Heap Explained and Implemented in Java | Maximum and Minimum Heaps | Priority Queues | Geekific"
+    },
+    "r44": {
+      "status": 403
+    },
+    "r45": {
+      "status": 200
+    },
+    "r41": {
+      "status": 403
+    },
+    "r33": {
+      "status": 200
+    },
+    "r46": {
+      "status": 200,
+      "title": "Graphs, BFS, DFS, Dijkstra & Dynamic Programming | DSA Course Part 5"
+    },
+    "r47": {
+      "status": 403
+    },
+    "r49": {
+      "status": 200,
+      "title": "The Recursive Staircase - Top Down & Bottom Up Dynamic Programming (\"Climbing Stairs\" on LeetCode)"
+    },
+    "r51": {
+      "status": 200
+    },
+    "r52": {
+      "status": 200,
+      "title": "Implement Trie (Prefix Tree) - Leetcode 208"
+    },
+    "r50": {
+      "status": 403
+    },
+    "r48": {
+      "status": 200
+    },
+    "r39": {
+      "status": 200
+    },
+    "r54": {
+      "status": 200
+    },
+    "r55": {
+      "status": 200,
+      "title": "Valid Palindrome Made Easy | The Two-Pointer Trick"
+    },
+    "r53": {
+      "status": 403
+    },
+    "r42": {
+      "status": 200
+    },
+    "r58": {
+      "status": 200,
+      "title": "Longest Common Prefix (LeetCode 14) | Full solution with animations and examples"
+    },
+    "r57": {
+      "status": 200
+    },
+    "r61": {
+      "status": 200,
+      "title": "Implement An LRU Cache - The LRU Cache Eviction Policy (\"LRU Cache\" on LeetCode)"
+    },
+    "r59": {
+      "status": 403
+    },
+    "r62": {
+      "status": 200
+    },
+    "r63": {
+      "status": 200,
+      "title": "Git & GitHub Crash Course 2025"
+    },
+    "r65": {
+      "status": 200,
+      "title": "A practical guide to responsive web design"
+    },
+    "r66": {
+      "status": 200
+    },
+    "r67": {
+      "status": 200,
+      "title": "JavaScript Async Await"
+    },
+    "r60": {
+      "status": 200
+    },
+    "r56": {
+      "status": 403
+    },
+    "r69": {
+      "status": 200,
+      "title": "TODOS los conceptos y  componentes de una API REST EXPLICADOS (Parte 1)"
+    },
+    "r71": {
+      "status": 200,
+      "title": "JWT Authentication Tutorial - Node.js"
+    },
+    "r68": {
+      "status": 200
+    },
+    "r73": {
+      "status": 200,
+      "title": "express-validator Node.js tutorial"
+    },
+    "r74": {
+      "status": 200
+    },
+    "r70": {
+      "status": 200
+    },
+    "r75": {
+      "status": 200,
+      "title": "Redis Crash Course"
+    },
+    "r77": {
+      "status": 200,
+      "title": "Introduction To Testing In JavaScript With Jest"
+    },
+    "r79": {
+      "status": 200,
+      "title": "Docker Crash Course for Absolute Beginners [NEW]"
+    },
+    "r72": {
+      "status": 200
+    },
+    "r81": {
+      "status": 200,
+      "title": "Observability Crash Course: Logs, Metrics, Traces Explained"
+    },
+    "r64": {
+      "status": 200
+    },
+    "r83": {
+      "status": 200,
+      "title": "Java Collections Framework | JAVA Tutorials for beginners"
+    },
+    "r78": {
+      "status": 200
+    },
+    "r76": {
+      "status": 200
+    },
+    "r86": {
+      "status": 200
+    },
+    "r85": {
+      "status": 200,
+      "title": "Deadlocks | Chapter-7 | Operating System"
+    },
+    "r87": {
+      "status": 200,
+      "title": "Ch 2: Processes and Threads | Operating System Complete Course | From Zero to Exam + Interview Ready"
+    },
+    "r80": {
+      "status": 200
+    },
+    "r89": {
+      "status": 200,
+      "title": "DNS Records Explained"
+    },
+    "r88": {
+      "manualStatus": 200,
+      "status": 403
+    },
+    "r90": {
+      "browserStatus": 200,
+      "status": 403
+    },
+    "r91": {
+      "status": 200,
+      "title": "Interview: How Database Indexing Works🌳"
+    },
+    "r93": {
+      "browserStatus": 200,
+      "status": 403
+    },
+    "r94": {
+      "status": 200,
+      "title": "MySQL Window Functions Tutorial | ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD | SQL Interview Questions"
+    },
+    "r82": {
+      "status": 200
+    },
+    "r96": {
+      "status": 200,
+      "title": "SOLID Principles Full Course in Java | SRP, OCP, LSP, ISP, DIP Explained"
+    },
+    "r98": {
+      "status": 200,
+      "title": "Composition Vs Inheritance - Why You Should Stop Using Inheritance"
+    },
+    "r92": {
+      "status": 403
+    },
+    "r100": {
+      "status": 200,
+      "title": "10 Design Patterns Explained in 10 Minutes"
+    },
+    "r84": {
+      "status": 200
+    },
+    "r102": {
+      "status": 200,
+      "title": "Design a Parking Lot System — Low Level Design, Concurrency & Java (LLD Masterclass)"
+    },
+    "r99": {
+      "status": 200
+    },
+    "r97": {
+      "status": 200
+    },
+    "r104": {
+      "status": 200,
+      "title": "L02: Notification System | Low Level Design"
+    },
+    "r95": {
+      "manualStatus": 200,
+      "status": 403
+    },
+    "r106": {
+      "status": 200,
+      "title": "Java Unit Testing with JUnit - Tutorial - How to Create And Use Unit Tests"
+    },
+    "r108": {
+      "status": 200,
+      "title": "How to Answer Any System Design Interview (The Delivery Framework)"
+    },
+    "r101": {
+      "status": 200
+    },
+    "r110": {
+      "status": 200,
+      "title": "How to Do Capacity Estimation in a System Design Interview — The 5 Pillars Every Engineer Must Know"
+    },
+    "r111": {
+      "manualStatus": 200,
+      "status": 403
+    },
+    "r112": {
+      "status": 200,
+      "title": "What is a LOAD BALANCER really about?"
+    },
+    "r113": {
+      "manualStatus": 200,
+      "status": 403
+    },
+    "r103": {
+      "status": 200
+    },
+    "r114": {
+      "status": 200,
+      "title": "What Is A CDN? How Does It Work?"
+    },
+    "r107": {
+      "status": 200
+    },
+    "r116": {
+      "status": 200,
+      "title": "Database Sharding Explained for Beginners (with Hands-On Labs)"
+    },
+    "r118": {
+      "status": 200,
+      "title": "CAPの定理。分散システムの入門。"
+    },
+    "r109": {
+      "status": 200
+    },
+    "r119": {
+      "status": 200
+    },
+    "r120": {
+      "status": 200,
+      "title": "Message Queues Explained: How Systems Handle Millions of Messages | System Design Series"
+    },
+    "r122": {
+      "status": 200,
+      "title": "What Are Microservices Really All About? (And When Not To Use It)"
+    },
+    "r115": {
+      "status": 200
+    },
+    "r123": {
+      "status": 200
+    },
+    "r124": {
+      "status": 200,
+      "title": "Design a URL Shortener — System Design Interview (TinyURL & Bitly)"
+    },
+    "r126": {
+      "status": 200,
+      "title": "System Design Interview: Design Ticketmaster w/ a Ex-Meta Staff Engineer"
+    },
+    "r125": {
+      "status": 200
+    },
+    "r121": {
+      "status": 200
+    },
+    "r105": {
+      "status": 200
+    },
+    "r117": {
+      "status": 200
+    }
+  }
+}

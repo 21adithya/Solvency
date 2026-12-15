@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow · DOM exercise</title>
+<style>
+  body{margin:4rem auto;padding:0 1rem;max-width:40rem;font:1rem/1.6 system-ui;color:#172541;background:#f6f8fc}
+  input,button,select{font:inherit;padding:.55rem;border:1px solid #a2b0c5;border-radius:.5rem;background:white}
+  button{cursor:pointer}button:hover{background:#eaf1ff}a{color:#2c59d9}
+  form,li,section{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+  label,li span{flex:1;overflow-wrap:anywhere}label input{width:100%;box-sizing:border-box}
+  ul{padding:0}li{padding:.7rem;background:white;border-radius:.7rem}li input{width:1.2rem;height:1.2rem}
+</style>
+<h1>TaskFlow: DOM exercise</h1>
+<p>Try this version before saving tasks in React. The React app imports this list until its first save, then maintains its own copy.</p>
+<form>
+  <label>Task<input name="task" required maxlength="200"></label>
+  <button>Add task</button>
+</form>
+<section>
+  <label>Search<input type="search"></label>
+  <select aria-label="Status"><option>All</option><option>To do</option><option>Done</option></select>
+</section>
+<ul></ul>
+<a href="/#taskflow">Open React version</a>
+<script type="module">
+  const key = 'project-z.tasks.v1'
+  let tasks = JSON.parse(localStorage.getItem(key) ?? '[]')
+  const form = document.querySelector('form')
+  const search = document.querySelector('[type=search]')
+  const status = document.querySelector('select')
+  const list = document.querySelector('ul')
+  function save() {
+    localStorage.setItem(key, JSON.stringify(tasks))
+    render()
+  }
+  function render() {
+    list.replaceChildren()
+    for (const task of tasks) {
+      if (!task.text.toLowerCase().includes(search.value.trim().toLowerCase())) continue
+      if (status.value !== 'All' && task.done !== (status.value === 'Done')) continue
+      const li = document.createElement('li')
+      const check = document.createElement('input')
+      check.type = 'checkbox'
+      check.checked = task.done
+      check.setAttribute('aria-label', `Complete ${task.text}`)
+      check.onchange = () => { task.done = check.checked; save() }
+      const title = document.createElement('span')
+      title.textContent = task.text
+      const edit = document.createElement('button')
+      edit.textContent = 'Edit'
+      edit.onclick = () => {
+        const value = prompt('Task title', task.text)?.trim()
+        if (value) { task.text = value.slice(0, 200); save() }
+      }
+      const remove = document.createElement('button')
+      remove.textContent = 'Delete'
+      remove.onclick = () => { tasks = tasks.filter(t => t.id !== task.id); save() }
+      li.append(check, title, edit, remove)
+      list.append(li)
+    }
+  }
+  form.onsubmit = e => {
+    e.preventDefault()
+    const text = form.elements.task.value.trim()
+    if (text) { tasks.push({ id: crypto.randomUUID(), text, done: false }); save(); form.reset() }
+  }
+  search.oninput = status.onchange = render
+  render()
+</script>
+</html>

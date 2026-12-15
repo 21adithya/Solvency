@@ -1,0 +1,21 @@
+.auth { width: min(100%, 490px); margin: 4vh auto }
+.tasks { max-width: 840px; margin-inline: auto }
+.strike { text-decoration: line-through; color: var(--muted) }
+.entry { align-items: flex-end }
+.entry label { flex: 1 1 160px; min-width: 0 }
+.pager { margin-top: 12px }
+.lab-shell button[aria-pressed=true] { color: #204dca; background: #e3ebff }
+.lab-shell .grid:has(> .stack:only-child) { grid-template-columns: 1fr }
+.lab-shell .list-row { gap: 8px }
+.lab-shell h2 { overflow-wrap: anywhere; min-width: 0; display: block }
+.lab-shell h2 svg { vertical-align: middle; margin-right: 9px }
+.room-layout { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.3fr); gap: var(--gap); align-items: start }
+.messages { height: 45vh; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; margin: 15px 0 }
+.messages div { align-self: flex-start; max-width: 83% }
+.messages .mine { align-self: flex-end; text-align: right; padding-right: 6px }
+.messages div p { border-radius: 0 14px 14px 14px; background: #eef2f9; color: var(--ink); display: inline-block; padding: 8px 15px; margin-top: 4px; white-space: pre-wrap; text-align: left }
+.messages .mine p { background: #e0edff; border-radius: 14px 0 14px 14px }
+@media (max-width: 780px) {
+  .room-layout { grid-template-columns: minmax(0, 1fr) }
+  .tasks .list-row > strong { flex-basis: 100% }
+}

@@ -1,0 +1,59 @@
+services:
+  app:
+    image: ${PROJECT_Z_IMAGE:-project-z:local}
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-5173}:5173"
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.test}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-}
+      MYSQL_URL: mysql://projectz:${MYSQL_PASSWORD:?Set a URL-safe MYSQL_PASSWORD in .env}@mysql:3306/projectz
+      MONGO_URL: mongodb://mongo:27017/projectz
+      REDIS_URL: redis://redis:6379
+      STRIPE_TEST_KEY: ${STRIPE_TEST_KEY:-}
+    volumes:
+      - app-data:/app/.data
+    depends_on:
+      mysql: { condition: service_healthy }
+      mongo: { condition: service_healthy }
+      redis: { condition: service_healthy }
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: projectz
+      MYSQL_USER: projectz
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - sql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    volumes:
+      - messages:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  app-data:
+  sql-data:
+  messages:

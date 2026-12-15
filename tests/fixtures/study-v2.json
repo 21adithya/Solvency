@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "start": "2026-12-14",
+  "days": { "2026-12-14": { "done": ["dev"] } },
+  "topics": {},
+  "attempts": [
+    {
+      "id": "8619a140-f828-41c3-aa44-bb276c55f369",
+      "reviewId": "problem:java-1-1-1:review:1",
+      "fromCheck": true,
+      "date": "2026-12-14",
+      "timestamp": 1797244200000,
+      "revision": true,
+      "title": "Count comparisons in a linear scan",
+      "problem": "java-1-1-1",
+      "topic": "complexity",
+      "approach": "",
+      "mistakes": "",
+      "cost": "",
+      "solved": true
+    },
+    {
+      "title": "Count comparisons in a linear scan",
+      "revision": false,
+      "date": "2026-12-14",
+      "id": "ff0d92b1-8b66-4f3c-9a92-fe51697e9dd0",
+      "approach": "",
+      "cost": "",
+      "mistakes": "Skipped empty input",
+      "problem": "java-1-1-1",
+      "topic": "complexity",
+      "solved": true,
+      "fromCheck": false,
+      "timestamp": 1797244200000
+    }
+  ],
+  "cases": {},
+  "features": [],
+  "weeks": {},
+  "rules": {
+    "tracks": ["unified"], "weekdays": [0,1,2,3,4,5], "minutes": 420, "rest": [], "target": "",
+    "custom": [], "zone": "Asia/Kolkata", "work": 25, "short": 5, "long": 15
+  },
+  "tasks": {
+    "u:0:dev": { "completed": "2026-12-14", "completedAt": 1797244200000 },
+    "f12c7c9b-7c78-4024-9b0f-ccda7d5a1c92": {
+      "title": "Finish lab report", "priority": "Medium", "minutes": 25, "split": false,
+      "custom": true, "order": 1797244200000, "pinned": true, "date": "2026-12-14"
+    },
+    "problem:java-1-1-1:review:1": { "completed": "2026-12-14", "completedAt": 1797244200000 }
+  },
+  "slots": {
+    "u:0:dev": [{ "date": "2026-12-14", "block": 1, "minutes": 75 }],
+    "f12c7c9b-7c78-4024-9b0f-ccda7d5a1c92": [{ "date": "2026-12-14", "block": 0, "minutes": 25 }],
+    "u:0:dsa": [{ "date": "2026-12-14", "block": 0, "minutes": 90 }],
+    "problem:java-1-1-1:review:1": [{ "date": "2026-12-15", "block": 0, "minutes": 15 }],
+    "problem:java-1-1-1:review:2": [{ "date": "2026-12-17", "block": 0, "minutes": 15 }],
+    "problem:java-1-1-1:review:3": [{ "date": "2026-12-21", "block": 0, "minutes": 15 }],
+    "problem:java-1-1-1:review:4": [{ "date": "2026-12-28", "block": 0, "minutes": 15 }],
+    "problem:java-1-1-1:review:5": [{ "date": "2027-01-13", "block": 0, "minutes": 15 }]
+  },
+  "resources": {}, "flagged": [], "theme": "system",
+  "profile": { "github": "", "leetcode": "" }, "sessions": {}, "clock": null, "featureDates": {},
+  "calendars": { "2026-12-14": { "start": "2026-12-14", "weekdays": [0,1,2,3,4,5], "rest": [] } }
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "start": "2026-12-14",
+  "days": { "2026-12-15": { "done": ["dsa"] } },
+  "topics": { "Arrays, hashing and sorting": { "steps": [], "learned": "2026-12-15", "reviews": [] } },
+  "features": [],
+  "attempts": [{
+    "id": "091e13ee-953a-4481-9e01-f3e8ad5d12f1",
+    "date": "2026-12-15",
+    "title": "My custom task",
+    "revision": false,
+    "approach": "",
+    "cost": "",
+    "mistakes": ""
+  }],
+  "cases": {},
+  "weeks": {}
+}
