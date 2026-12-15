@@ -11,7 +11,7 @@ import { logValues } from './time.js'
 import { blindLink, outcomes, resultOf } from './recall.js'
 import { previewMode } from './schedule.js'
 import { ScheduleForm, TrackList } from './Planner.jsx'
-import { LearningLinks, LinkAudit } from './Tasks.jsx'
+import { TopicGuide, LinkAudit } from './Tasks.jsx'
 import { Goal } from './Overview.jsx'
 import { StoryBank, StoryEditor } from './Stories.jsx'
 import { account, connected, signOut, workspaceStorage } from './cloud.js'
@@ -65,6 +65,14 @@ export function Roadmap() {
   </div>
 }
 
+function TopicDetails({ name, selected, children }) {
+  const [open, setOpen] = useState(selected)
+  return <details open={open} onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>{name}</summary>
+    {open && children}
+  </details>
+}
+
 export function Topics() {
   const { plan, state, patch, date, catalog, route, schedule, studyTask } = useStudy()
   const selected = catalog.topics[route.split('/')[1]]?.master
@@ -72,7 +80,7 @@ export function Topics() {
   const filtered = plan.topics.map(g => ({ ...g, items: g.items.filter(t => `${g.title} ${t}`.toLowerCase().includes(query.toLowerCase())) }))
   return <div className="stack large">
     <label>Search topics<input type="search" value={query} onChange={e => search(e.target.value)} placeholder="Try graphs or caching" /></label>
-    <p>Expand a topic to track six learning steps. Mark it learned to schedule reviews 1, 3, 7, 14 and 30 days after {pretty(date)}.</p>
+    <p>Expand a topic for guidance, videos and practice. Mark it learned to schedule reviews 1, 3, 7, 14 and 30 days after {pretty(date)}.</p>
     {filtered.every(g => !g.items.length) && <p>No matching topics. Try another keyword.</p>}
     {filtered.filter(g => g.items.length).map(g => <Panel key={g.title} title={g.title} action={<span className="pill">
       {g.items.filter(t => state.topics[t]?.learned).length} / {g.items.length}
@@ -91,18 +99,15 @@ export function Topics() {
         return <div className="topic" key={name}>
           <Box label={`Learned: ${name}`} checked={topic.learned}
             change={() => update({ learned: topic.learned ? undefined : date, reviews: [] })} />
-          <details open={selected === name}>
-            <summary>{name}</summary>
+          <TopicDetails name={name} selected={selected === name}>
             <div className="stack detail">
               {scheduled.map(t => <button key={t.id} className="text-task" onClick={() => studyTask(t.id)}>
                 {t.completed ? 'Completed' : 'Study'} · {pretty(date)} · {t.title}</button>)}
-              {catalog.masters[name].map(id => <LearningLinks key={id} topic={id} />)}
-              {plan.method.slice(0, 6).map((step, i) => <Box key={step} checked={topic.steps.includes(i)}
-                change={() => update({ steps: toggle(topic.steps, i) })}>{step}</Box>)}
+              {catalog.masters[name].map(id => <TopicGuide key={id} topic={id} />)}
               <label>Explanation, exercises and mistakes<textarea value={topic.note ?? ''} onChange={e => update({ note: e.target.value })} /></label>
               {topic.learned && <small>Learned {fullDate(topic.learned)}. {topic.reviews.length} of 5 revisions complete.</small>}
             </div>
-          </details>
+          </TopicDetails>
         </div>
       })}
     </Panel>)}

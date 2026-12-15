@@ -98,6 +98,16 @@ legend { font-size: .93rem; font-weight: 700 }
 .learning-links .text-link { text-align: left; padding-left: 0 }
 .learning-links p { margin-block: 8px }
 .learning-links summary { color: var(--ink); font-size: .88rem }
+.topic-guide { min-width: 0; overflow-wrap: anywhere }
+.topic-guide > p { line-height: 1.6; margin: 0 0 12px; max-width: 70ch }
+.topic-guide h4 { margin: 16px 0 8px }
+.topic-guide > small { display: block; margin-bottom: 8px }
+.problem-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; border-top: 1px solid var(--line) }
+.problem-line .check { flex: 1 1 220px; min-width: 0; min-height: 44px; padding-block: 6px }
+.problem-line .check:has(:disabled) { cursor: default }
+.problem-actions { display: flex; margin-left: auto; gap: 12px }
+.problem-actions a, .problem-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; font-size: .88rem; padding: 0 }
+.problem-video { width: 100%; padding: 10px 12px; background: var(--wash); border-radius: 8px; margin-bottom: 8px }
 .dialog-body { grid-template-columns: minmax(0,1fr); overflow-wrap: anywhere }
 .timer-dock { position: fixed; bottom: 18px; right: 22px; max-width: calc(100vw - 36px); z-index: 3; border: 1px solid var(--line);
   padding: 7px; border-radius: 15px; background: var(--paper); box-shadow: 0 3px 22px #10275329 }

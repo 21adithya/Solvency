@@ -32,9 +32,18 @@ test('catalogue covers every master and all 288 problems with one resource per U
   for (const ids of Object.values(catalog.masters)) for (const id of ids) {
     const t = catalog.topics[id]
     assert.ok(catalog.resources[t.read.id] && catalog.resources[t.watch.id] && t.exercise)
+    assert.ok(t.description, `Missing guide for ${id}`)
+    assert.equal(new Set(t.exercises.map(p => p.id)).size, t.exercises.length)
+    for (const p of t.exercises) {
+      assert.ok(p.href === catalog.problems[p.id]?.practice && p.href || catalog.resources[p.link?.id])
+      if (p.video) assert.match(p.video, /^[\w-]{11}$/)
+    }
   }
   assert.equal(new Set(Object.values(catalog.resources)).size, Object.keys(catalog.resources).length)
   assert.equal(Object.keys(catalog.problems).length, 288)
+  for (const p of Object.values(catalog.problems)) {
+    assert.ok(catalog.topics[p.topic].exercises.some(item => item.id === p.id), p.title)
+  }
   assert.equal(new Set(Object.values(catalog.problems).map(p => p.practice)).size, 288)
   for (const p of Object.values(catalog.problems)) assert.ok(catalog.topics[p.topic] && p.hint && !p.hint.includes('undefined'))
   assert.match(catalog.findProblem('Two Sum').title, /indices.*target/)

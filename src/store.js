@@ -92,6 +92,7 @@ const company = z.object({
       http.safeParse(v.url).success) })).optional()
 }).refine(c => (c.problems.length || c.notices?.length) && (c.notices?.length || c.sourceType === 'personal' || c.source.trim()))
 const current = legacy.extend({
+  problemChecks: record(z.boolean()).optional(),
   version: z.literal(2), start: date, tasks: record(task), rules: settings, calendars: record(calendar),
   days: z.record(date, daily.extend({ edited: list(6).optional() }).refine(d => !d.edited || d.edited.every(i => d.notes?.[i] != null))),
   slots: record(z.array(z.object({ date, block: z.number().int().min(0).max(4), minutes, overflow: z.boolean().optional() })).min(1)),

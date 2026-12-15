@@ -1,5 +1,6 @@
 import { labs } from './curriculum.js'
 import { workshops } from './workshops.js'
+import { descriptions, relatedVideo } from './topicGuides.js'
 
 // Stable topic keys follow the two tables in the supplied upgrade. Several topic
 // keys can teach different parts of a single existing checklist entry.
@@ -142,7 +143,8 @@ export function makeCatalog(plan, markdown) {
     const id = resourceKeys[i]
     const [exercise, hint] = practice.split(' — ')
     const activity = link(exercise)
-    topics[id] = { id, name: heading.split(' · ')[1], read: link(read), watch: link(watch), practice: activity,
+    topics[id] = { id, name: heading.split(' · ')[1], description: descriptions[id], exercises: [],
+      read: link(read), watch: link(watch), practice: activity,
       exercise: activity?.label ?? exercise, hint: hint ?? `Start with one example: ${activity?.label ?? exercise}. Check a boundary case.` }
   })
   plan.topics.flatMap(g => g.items).forEach((name, i) => {
@@ -181,10 +183,30 @@ export function makeCatalog(plan, markdown) {
       })
     })
   }
+  // Match linked exercises to existing prompts without changing their saved IDs.
+  const linked = {
+    prefix: 'java-2-4-2', lists: 'java-5-2-1', recursion: 'java-7-3-1', trees: 'java-8-2-1',
+    heap: 'java-11-2-1', graph: 'java-13-4-2', dp: 'java-17-2-1', bits: 'java-21-1-1',
+    pointers: 'java-3-5-2'
+  }
+  for (const [id, problem] of Object.entries(linked)) problems[problem].resource = topics[id].practice
+  const exerciseTitle = label => label.replace(/^./, s => s.toUpperCase()).replace(/^Lru /, 'LRU ')
   const problemNames = new Map()
   for (const p of Object.values(problems)) {
+    const topic = topics[p.topic]
+    const featured = p.resource && p.resource === topic.practice
+    const exercise = { id: p.id, title: p.resource ? exerciseTitle(p.resource.label) : p.title,
+      href: p.practice, video: featured ? undefined : relatedVideo(p.id) }
+    if (featured) topic.exercises.unshift(exercise)
+    else topic.exercises.push(exercise)
     problemNames.set(problemKey(p.title), p)
     if (p.resource) problemNames.set(problemKey(p.resource.label), p)
+  }
+  for (const t of Object.values(topics)) {
+    const p = problems[linked[t.id] ?? t.id]
+    if (!t.practice || p?.topic === t.id) continue
+    t.exercises.unshift({ id: p?.id ?? `exercise:${t.id}`, title: exerciseTitle(t.exercise),
+      href: p?.practice, link: t.practice })
   }
   return { resources, topics, masters, problems, unified, findProblem: title => problemNames.get(problemKey(title)) }
 }

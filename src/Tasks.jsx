@@ -6,7 +6,7 @@ import { toggle, pretty } from './plan.js'
 import { capacity, compare, eligible, windows } from './schedule.js'
 import { left } from './time.js'
 import { blocks, normalized } from './catalog.js'
-import { blindLink } from './recall.js'
+import { blindLink, resultOf } from './recall.js'
 import audit from './link-status.json'
 
 const icons = [CodeXml, Laptop, Layers3, MessagesSquare, Brain]
@@ -70,24 +70,82 @@ function LinkRow({ link, label }) {
   </div>
 }
 
-export function LearningLinks({ topic, problem, retry = true }) {
+export function TopicGuide({ topic, assigned = [] }) {
+  const { catalog, state, patch, recordHelp, studyTask } = useStudy()
+  const t = catalog.topics[topic]
+  const [expanded, setExpanded] = useState(false)
+  const [videoFor, setVideoFor] = useState(null)
+  const solved = new Set(state.attempts.filter(a => resultOf(a) === 'independent').map(a => a.problem))
+  const done = id => solved.has(id) || state.problemChecks?.[id]
+  const items = assigned.length ? [...t.exercises].sort((a, b) =>
+    Number(assigned.includes(b.id)) - Number(assigned.includes(a.id))) : t.exercises
+  const problem = assigned.find(id => catalog.problems[id].topic === topic)
+  const resourceUrl = link => {
+    const id = state.resourceAliases?.[link.id] ?? link.id
+    return state.resources[id] || catalog.resources[id]
+  }
+  const visible = expanded ? items : items.slice(0, 6)
+  return <section className="topic-guide">
+    <p>{t.description}</p>
+    <LearningLinks topic={topic} problem={problem} guide />
+    {items.length > 0 && <>
+      <div className="row between wrap">
+        <h4>Practice problems</h4>
+        <small>{items.filter(p => done(p.id)).length} of {items.length} completed</small>
+      </div>
+      <small>Checks track progress only. Independent solves are checked automatically.
+        {items.some(p => p.href) && ' Revealing a video marks the next log for that problem as assisted.'}</small>
+      {visible.map(p => <div className="problem-line" key={p.id}>
+        <Box checked={done(p.id)} disabled={solved.has(p.id)} change={e => {
+          const checked = e.target.checked
+          patch(current => ({ problemChecks: { ...current.problemChecks, [p.id]: checked } }))
+        }}>{p.title}</Box>
+        <div className="problem-actions">
+          <a href={p.href ?? resourceUrl(p.link)}
+            target={p.href ? undefined : '_blank'} rel="noreferrer"
+            onClick={() => { if (p.href) studyTask(null) }} aria-label={`Solve: ${p.title}`}>Solve</a>
+          <button className="text-link" title="Related YouTube video" aria-expanded={videoFor === p.id} aria-label={`Related video: ${p.title}`}
+            onClick={() => {
+              setVideoFor(videoFor === p.id ? null : p.id)
+              if (videoFor !== p.id && p.href) recordHelp(p.id, 'solution')
+            }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="0" y="3.5" width="24" height="17" rx="5" fill="#ff0033" />
+              <path d="M9.5 8.3 16 12l-6.5 3.7Z" fill="white" />
+            </svg>
+          </button>
+        </div>
+        {videoFor === p.id && <div className="problem-video">
+          <a href={p.video ? `https://www.youtube.com/watch?v=${p.video}` : resourceUrl(t.watch)}
+            target="_blank" rel="noreferrer">{p.video ? 'Related lesson on YouTube' : `Topic video: ${t.name}`} <ArrowUpRight size={14} /></a>
+          {p.href && <small>Video revealed. Your next log for this problem will be assisted.</small>}
+        </div>}
+      </div>)}
+      {items.length > 6 && <button className="text-link" aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}>{expanded ? 'Show fewer problems' : `Show all ${items.length} problems`}</button>}
+    </>}
+  </section>
+}
+
+export function LearningLinks({ topic, problem, retry = true, guide = false }) {
   const { catalog, edit, date, state, route, recordHelp } = useStudy()
   const t = catalog.topics[topic]
   if (!t) return null
   const p = catalog.problems[problem]
   const watch = state.resourceAliases?.[t.watch.id] ?? t.watch.id
   const video = !state.resources[watch] && audit.results[watch]?.title || t.name
-  const exercise = p ? p.resource : t.practice
+  const exercise = p && !guide ? p.resource : t.practice
   const help = level => event => {
     if (event.currentTarget.open && p) recordHelp(p.id, level)
   }
   return <div className="learning-links">
     <LinkRow link={t.read} label={`Read: ${t.read.label === 'Read' ? t.name : t.read.label}`} />
     <details onToggle={help('solution')}><summary>Reveal video / solution · {t.name}</summary>
-      <small>Try independently for 20–30 minutes first. For a pattern demo in another language, implement it in Java.</small>
+      <small>Try independently for 20–30 minutes first.</small>
       <LinkRow link={t.watch} label={`Watch: ${video}`} />
     </details>
     {exercise ? <LinkRow link={exercise} label={`Practice: ${exercise.label}`} /> :
+      guide && t.exercises.length ? null :
       p && route !== p.practice ? <a className="text-link" href={p.practice}>Practice: {p.title}</a> :
         <p>Practice: {p?.title ?? t.exercise}</p>}
     <details onToggle={help('hint')}><summary>First hint</summary><p>{p?.hint ?? t.hint}</p></details>
@@ -269,14 +327,12 @@ export function CacheNote() {
 }
 
 export function StudyMode() {
-  const { study, studyTask, schedule, catalog, plan, state, patch, edit, complete, projectPaths, setDate } = useStudy()
+  const { study, studyTask, schedule, catalog, plan, edit, complete, projectPaths, setDate } = useStudy()
   const task = schedule.byId.get(study)
   if (!task) return null
   const master = catalog.topics[task.topic]?.master
-  const progress = state.topics[master] ?? { steps: [], reviews: [] }
   const blocked = schedule.blocked(task)
   const project = plan.projects.findIndex(p => p.start <= task.week && p.end >= task.week)
-  const problem = task.problems.find(id => catalog.problems[id].topic === task.topic)
   return <Modal title="Study mode" close={() => studyTask(null)}>
     <h3>{task.title}</h3>
     <p>{task.objective ?? task.summary ?? catalog.topics[task.topic]?.exercise}</p>
@@ -292,9 +348,9 @@ export function StudyMode() {
     {blocked && <p>First complete {blocked}.</p>}
     {task.url && <a target="_blank" rel="noreferrer" href={task.url}>Open resource</a>}
     {task.original && <a href={`#practice/attempt/${encodeURIComponent(task.original)}`}>Original attempt and notes</a>}
-    <LearningLinks topic={task.topic} problem={problem} />
+    {master && <TopicGuide key={task.id} topic={task.topic} assigned={task.problems} />}
     {['S1','S2','sql'].includes(task.topic) && <a href="#practice/sql">Practise SQL with changing data</a>}
-    {task.problems.filter(id => id !== problem || catalog.problems[id].resource).map(id =>
+    {task.problems.filter(id => catalog.problems[id].topic !== task.topic).map(id =>
       <a href={catalog.problems[id].practice} key={id} onClick={() => studyTask(null)}>
       Practice in Java: {catalog.problems[id].title}</a>)}
     {task.parts.length > 1 && <div>{task.parts.map((p, i) => <small key={i}>
@@ -306,12 +362,7 @@ export function StudyMode() {
     </div>}
     <Notes id={study} />
     {task.topic === 'cache' && <CacheNote />}
-    {master && <>
-      <h3>{master} · {progress.steps.length}/6</h3>
-      {plan.method.slice(0, 6).map((s, i) => <Box key={s} checked={progress.steps.includes(i)}
-        change={() => patch({ topics: { ...state.topics, [master]: { ...progress, steps: toggle(progress.steps, i) } } })}>{s}</Box>)}
-      <a href={`#topics/${task.topic}`} onClick={() => studyTask(null)}>Topic progress and recall</a>
-    </>}
+    {master && <a href={`#topics/${task.topic}`} onClick={() => studyTask(null)}>Topic progress and recall</a>}
   </Modal>
 }
 
